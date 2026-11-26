@@ -285,7 +285,7 @@ def strip_suffix(name: str, pack: dict) -> str:
             continue
         head = out[: -len(s)]
         is_word = any(c.isupper() or c.islower() for c in s)   # cased scripts write suffixes as words; Han suffixes attach
-        if is_word and not head[-1].isspace():
+        if is_word and not (s[0].isspace() or head[-1].isspace()):   # LK writes " District" with its space; UA "область" without
             continue
         return head.rstrip()
     return out

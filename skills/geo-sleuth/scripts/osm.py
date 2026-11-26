@@ -99,7 +99,7 @@ def _post(ep: str, ql: str, proxy: str | None, timeout: int, *, max_time_s: floa
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({"http": value, "https": value} if value else {}))
         req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": ql}).encode(), headers={"User-Agent": UA})
         try:
-            with opener.open(req, timeout=timeout + 30) as resp:
+            with opener.open(req, timeout=max(1, min(timeout + 30, max_time_s))) as resp:   # per socket wait, within the deadline
                 body, code = resp.read().decode("utf-8", "replace"), str(resp.status)
         except urllib.error.HTTPError as e:            # 4xx/5xx still carry the server's message, as with curl
             body, code = e.read().decode("utf-8", "replace"), str(e.code)

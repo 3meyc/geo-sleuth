@@ -394,8 +394,8 @@ class OverpassMirrorTests(unittest.TestCase):
         base = f"http://127.0.0.1:{server.server_port}"
         try:
             with patch.object(osm.subprocess, "run", return_value=SimpleNamespace(returncode=35, stdout="")):
-                self.assertEqual(osm._post(base + "/ok", QH, "direct", 5), ({"elements": [LINE]}, ""))
-                self.assertEqual(osm._post(base + "/busy", QH, "direct", 5), (None, "HTTP 504: server too busy"))
+                self.assertEqual(osm._post(base + "/ok", QH, "direct", 5, max_time_s=35), ({"elements": [LINE]}, ""))
+                self.assertEqual(osm._post(base + "/busy", QH, "direct", 5, max_time_s=35), (None, "HTTP 504: server too busy"))
             self.assertEqual(got, [(osm.UA, [QH])] * 2)
         finally:
             server.shutdown()
