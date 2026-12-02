@@ -421,8 +421,10 @@ The [desert case](#2-a-desert-skyline-one-degree-off) is the model for core chan
 - DINOv2 (Meta AI), CLIP (OpenAI).
 - Sources and licences for the lookup tables are in `skills/geo-sleuth/data/README.md`.
 
+## Responsible use
+
+Run it on your own photos, puzzles, news images, or photos you have permission to analyze. Never use it to find where a private person lives, works or is right now without their agreement; the skill declines such requests (hard rule 0 in `SKILL.md`).
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Tables in `data/` derived from Wikipedia are CC BY-SA 4.0; see `skills/geo-sleuth/data/README.md`.
-
-<sub>**Responsible use:** run it on your own photos or ones you have permission to analyze, never to find people who have not agreed to be found.</sub>
